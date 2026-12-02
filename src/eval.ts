@@ -7,7 +7,16 @@ const grader = isBaseline ? await import("./grader-baseline") : await import("./
 const questions = loadQuestions();
 const answers = loadAnswers();
 
-const results = [];
+type EvaluationResult = {
+  id: string;
+  questionId: string;
+  professorScore: number;
+  aiScore: number | null;
+  elapsedMs: number;
+  raw: string;
+};
+
+const results: EvaluationResult[] = [];
 let totalInputTokens = 0;
 let totalOutputTokens = 0;
 let gradesWithUsage = 0;
