@@ -14,4 +14,9 @@ describe("gradeAnswer", () => {
     const result = await gradeAnswer(question, "some answer");
     expect(result.score).toBe(3);
   });
+
+  it("returns zero for a blank response without needing model judgment", async () => {
+    const result = await gradeAnswer(question, "  \n ");
+    expect(result).toEqual({ score: 0, raw: "0 - Blank answer." });
+  });
 });

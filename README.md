@@ -26,8 +26,11 @@ npm install
 cp .env.example .env    # then add your key and pick a model
 npm test                # runs without a key
 npm run grade -- q1 "a hash function turns the key into an index"
-npm run eval            # grades all 60 answers once
+npm run eval -- --baseline # grades all 60 with the original grader
+npm run eval               # grades all 60 with the improved grader
 ```
+
+Both evaluation runs write per-answer scores, latency, and aggregate agreement/error metrics under `results/`. To estimate paid-tier cost, set `INPUT_COST_PER_MILLION_USD` and `OUTPUT_COST_PER_MILLION_USD` in `.env` using the current Gemini pricing for your model. The evaluator records token counts from the provider response; it does not assume that paid-tier estimates equal your billed cost.
 
 **Use the Gemini API.** Any Gemini model is fine, and it's almost free. Set the one you want in `.env`.
 
